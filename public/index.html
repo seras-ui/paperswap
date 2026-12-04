@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PaperSwap — Practice trading Solana tokens with fake money</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <h1>PaperSwap</h1>
+      <p class="tagline">Practice trading Solana tokens with $1,000 of fake money — at real, live prices. No wallet, no real money, no risk. Just learn how trading feels.</p>
+    </header>
+
+    <section class="portfolio-bar">
+      <div class="stat">
+        <div class="stat-label">Total portfolio value</div>
+        <div id="statTotal" class="stat-num">—</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Paper cash</div>
+        <div id="statCash" class="stat-num">—</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">In tokens</div>
+        <div id="statHoldings" class="stat-num">—</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Profit / loss so far</div>
+        <div id="statPnl" class="stat-num">—</div>
+      </div>
+      <button id="resetBtn" class="reset-btn" title="Start over with a fresh $1,000">↺ Reset</button>
+    </section>
+
+    <section class="trade-panel">
+      <h2>Trade</h2>
+      <div id="selectedLine" class="selected-line">Pick a token below to start trading.</div>
+      <div class="side-toggle" role="group" aria-label="Buy or sell">
+        <button id="buyTab" class="side-btn active-buy">Buy</button>
+        <button id="sellTab" class="side-btn">Sell</button>
+      </div>
+      <div class="input-row">
+        <input id="amount" type="text" inputmode="decimal" placeholder="Amount" autocomplete="off">
+        <select id="unit" aria-label="Amount unit">
+          <option value="usd">$ USD</option>
+          <option value="token">Tokens</option>
+        </select>
+        <button id="maxBtn" class="max-btn" hidden>Max</button>
+        <button id="tradeBtn" class="trade-btn">Buy</button>
+      </div>
+      <p id="preview" class="preview"></p>
+      <p id="tradeMsg" class="trade-msg" hidden></p>
+      <p id="tradeError" class="error" hidden></p>
+    </section>
+
+    <section class="tokens">
+      <div class="tokens-head">
+        <h2>Tokens &amp; live prices</h2>
+        <div class="refresh-box">
+          <span id="updatedAt" class="updated"></span>
+          <button id="refreshBtn" class="chip">↻ Refresh prices</button>
+        </div>
+      </div>
+      <p id="pricesError" class="error" hidden></p>
+      <div id="tokenGrid" class="token-grid">
+        <p class="loading">Loading live prices…</p>
+      </div>
+
+      <div class="custom-box">
+        <label for="customAddress">Trade any other Solana token — paste its address:</label>
+        <div class="input-row">
+          <input id="customAddress" type="text" placeholder="Paste a Solana token address…" autocomplete="off" spellcheck="false">
+          <button id="addCustomBtn">Add token</button>
+        </div>
+        <p id="customMsg" class="custom-msg" hidden></p>
+        <p id="customError" class="error" hidden></p>
+      </div>
+    </section>
+
+    <section class="holdings">
+      <h2>What you own</h2>
+      <div id="holdingsList"></div>
+    </section>
+
+    <section class="history">
+      <h2>Your trades</h2>
+      <div id="historyList"></div>
+    </section>
+
+    <section class="how">
+      <h2>How it works</h2>
+      <ul>
+        <li><strong>Fake money, real prices.</strong> You start with $1,000 that isn't real. Prices are live market prices, updated about once a minute.</li>
+        <li><strong>Buy low, sell high.</strong> Pick a token, type an amount, and confirm. Your average buy price is remembered for every token.</li>
+        <li><strong>Watch your profit or loss.</strong> The top bar always shows what your tokens are worth now versus what you paid.</li>
+        <li><strong>Messed up? Reset.</strong> The Reset button wipes your trades and gives you a fresh $1,000 to try again.</li>
+        <li><strong>Every token is checked on Solana.</strong> Each token's address is verified directly on the Solana blockchain, and its real on-chain decimals are used for the math.</li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>Market data from <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a> · Tokens verified on the Solana blockchain · Built for the Long Tail hackathon</p>
+      <p class="disclaimer">Practice trading with fake money. Prices are live market data but trades are simulated. Not financial advice.</p>
+    </footer>
+  </main>
+  <script src="portfolio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
