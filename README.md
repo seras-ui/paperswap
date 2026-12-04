@@ -3,6 +3,7 @@
 Practice trading Solana tokens with $1,000 of fake money — at real, live prices.
 
 **Live demo: https://paperswap-zhfc.netlify.app/**
+**Demo video: https://youtu.be/oBroU_hCSTU**
 
 PaperSwap is a paper-trading simulator built for people who are new to crypto. You start with $1,000 of pretend money and buy and sell real Solana tokens at their **live** market prices. Nothing is real except the prices: no wallet connection, no deposits, no risk. You learn how trading, average buy prices, and profit/loss actually feel — and if you blow up your account, the Reset button gives you a fresh $1,000.
 
